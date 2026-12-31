@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-tema="koyu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faik Doruk Akgüney, computer vision engineer</title>
+<meta name="description" content="Faik Doruk Akgüney, Computer Vision, Electrical and Electronics Engineer in Ankara. Education, projects, publications and contact.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0b0d'/%3E%3Crect x='4' y='4' width='8' height='8' fill='none' stroke='%23ff5a36' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/atkinson-200_800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/anybody-800.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var q=new URLSearchParams(location.search),t=q.get('tema')||localStorage.getItem('tema'),d=q.get('dil')||localStorage.getItem('dil')||((navigator.language||'').slice(0,2)==='tr'?'tr':'en');if(t==='acik'||t==='koyu')document.documentElement.dataset.tema=t;document.documentElement.lang=d==='tr'?'tr':'en'}catch(e){}setTimeout(function(){document.documentElement.setAttribute('data-dh','')},2500)</script>
+<link rel="stylesheet" href="./src/stil.css">
+</head>
+<body>
+<a class="atla" href="#p-iletisim">Skip to contact</a>
+<header class="ust">
+  <a class="ad" href="#p-giris">Faik Doruk Akgüney</a>
+  <div class="sag">
+    <button class="duz" id="dilDug" type="button" lang="tr" aria-label="TR, Türkçe">TR</button>
+    <button class="duz" id="temaDug" type="button">Light</button>
+    <button class="duz" id="dizinAc" type="button">Index</button>
+  </div>
+</header>
+<nav class="iz" id="iz" aria-label="Sections"></nav>
+
+<main id="akis">
+  <section class="ekran giris" id="p-giris" data-ad="About">
+    <figure class="gorsel">
+      <div class="ic"><canvas id="cKapak" aria-label="A wide street photographed from above. Thin boxes mark the cars and the people."></canvas></div>
+      <figcaption><b>Illustration</b><span>Stock photo. The boxes are placed by hand, they are not model output.</span></figcaption>
+    </figure>
+    <div class="metin">
+      <h1 class="genis">Faik Doruk Akgüney</h1>
+      <p class="unvan">Computer Vision, Electrical and Electronics Engineer. Ankara.</p>
+      <dl class="cv">
+        <div><dt>MSc</dt><dd>Computer Engineering<span>Çankaya University</span></dd><dd class="yil">2024 to 2026</dd></div>
+        <div><dt>BSc</dt><dd>Electrical and Electronics Engineering<span>Çankaya University</span></dd><dd class="yil">2017 to 2022</dd></div>
+        <div><dt>Work</dt><dd>Design Engineer<span>ŞA-RA Group, Ankara</span></dd><dd class="yil">2022 to 2026</dd></div>
+      </dl>
+      <div class="eylem">
+        <a class="dugme dolu" href="mailto:dorukakguney@hotmail.com">Email</a>
+        <a class="dugme" href="https://github.com/DorukAkguney" target="_blank" rel="noopener">GitHub</a>
+        <a class="dugme" href="https://www.linkedin.com/in/doruk-akguney" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <button class="asagi" type="button" data-git="p-makale">Projects<i></i></button>
+    </div>
+  </section>
+
+  <!-- aşamalı bölüm: ekran yerinde durur, her kaydırma bir sonraki aşamayı getirir -->
+  <section class="ekran cok" id="p-makale" data-ad="Compression" data-grup="Projects" data-adim="3">
+    <div class="yapis">
+      <figure class="gorsel isik">
+        <div class="ic"><canvas id="cKatman" aria-label="A road photographed from above, shown as three stacked layers. The top layer holds the cars in full detail, the middle one is a bit map, the bottom one is the road in coarse blocks. Drag sideways to turn it."></canvas></div>
+        <div class="adim" role="group" aria-label="Steps of the method">
+          <button type="button" aria-pressed="true">Detect</button>
+          <button type="button" aria-pressed="false">Split</button>
+          <button type="button" aria-pressed="false">Send</button>
+        </div>
+        <figcaption><b>Illustration</b><span>Stock photo. The layers show the idea, they are not codec output.</span></figcaption>
+      </figure>
+      <div class="metin">
+        <p class="kucuk"><b>01</b>Compression<span>IEEE Access, December 2026</span></p>
+        <h2>36% fewer bits, same detections</h2>
+        <p class="govde">Aerial images are large, and sending them is slow. My method finds the objects first. They keep their detail. The empty road gets fewer bits.</p>
+        <div class="cubuk" role="img" aria-label="Bits needed for the same detection score. Plain HEVC 100, ROI aware 64.">
+          <div><span>Plain HEVC</span><i style="--w:100%"></i><b>100</b></div>
+          <div class="v"><span>ROI aware</span><i style="--w:64%"></i><b>64</b></div>
+        </div>
+        <p class="not">Bits for the same detection score, F1 0.93. Measured on the iSAID dataset.</p>
+        <div class="eylem"><a class="dugme" href="https://doi.org/10.1109/ACCESS.2026.3766184" target="_blank" rel="noopener">Read the paper</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ekran" id="p-hiz" data-ad="Quantization" data-grup="Projects">
+    <figure class="gorsel foto">
+      <div class="ic"><canvas id="cKit" aria-label="A small black computer board on a base plate, with a fan on top, a row of coloured pins and metal sockets along one edge. Drag sideways to turn it."></canvas></div>
+      <figcaption><b>Illustration</b><span>3D model built in code, not a photo. The speeds are measured, the strips replay them.</span></figcaption>
+    </figure>
+    <div class="metin">
+      <p class="kucuk"><b>02</b>Quantization<span>Jetson Orin NX 8 GB</span></p>
+      <h2>From 6.8 to 34.7 frames a second</h2>
+      <p class="govde">The detector from my thesis runs on this small board. Converting it to TensorRT INT8 made it five times faster and cost 2.69 mAP points.</p>
+      <div class="serit" aria-hidden="true"><span>PyTorch FP32</span><canvas id="cSerit"></canvas><span>TensorRT INT8</span></div>
+    </div>
+  </section>
+
+  <section class="ekran" id="p-tespit" data-ad="Detection" data-grup="Projects">
+    <figure class="gorsel">
+      <div class="ic"><canvas id="cTespit" aria-label="A street photographed from above. Red boxes mark every car and every person."></canvas></div>
+      <figcaption><b>Illustration</b><span>Stock photo. The boxes are placed by hand, they are not model output.</span></figcaption>
+    </figure>
+    <div class="metin">
+      <p class="kucuk"><b>03</b>Detection<span>YOLO26 on VisDrone</span></p>
+      <h2>Finding cars and people from above</h2>
+      <p class="govde">I trained five sizes of the YOLO26 detector on drone images, where the people and cars are very small.</p>
+      <dl class="sayilar">
+        <div><dt class="genis">0.538</dt><dd>best mAP50 on test-dev tiles</dd></div>
+        <div><dt class="genis">4.6 ms</dt><dd>smallest model, per 1024 px tile</dd></div>
+      </dl>
+      <div class="eylem"><a class="dugme" href="https://github.com/DorukAkguney/visdrone-yolo26" target="_blank" rel="noopener">Code on GitHub</a></div>
+    </div>
+  </section>
+
+  <section class="ekran cok" id="p-vlm" data-ad="Second look" data-grup="Projects" data-adim="2">
+    <div class="yapis">
+      <figure class="gorsel ustalt">
+        <div class="ic">
+          <div class="ekr" style="--oran:846/560">
+            <video id="vSahne" muted playsinline loop preload="none" poster="./src/medya/sahne.jpg" aria-label="A wet road seen from a high balcony, with parked cars, a bus and cars driving past."></video>
+            <canvas id="cKutu" aria-label="Boxes around the cars, the bus and the people walking on the path. One box is checked by the VLM."></canvas>
+          </div>
+          <div class="alt2">
+            <p class="sayim"><span>In the frame now</span><b id="sArac">0</b>cars<b>1</b>bus<b id="sYaya">0</b>people</p>
+            <p class="ipucu">Scroll once more to open the monitor.</p>
+            <div class="monitor" id="vlmMonitor">
+              <dl class="olc">
+                <div><dt>Camera</dt><dd class="genis">30<i>FPS</i></dd></div>
+                <div><dt>Processed</dt><dd class="genis">30<i>FPS</i></dd></div>
+                <div><dt>YOLO</dt><dd class="genis">19.4<i>ms</i></dd></div>
+              </dl>
+              <div class="vd"><span class="rozet" id="mRozet" data-d="bekle">Waiting</span><p id="mSatir">No open question. The detector runs on every frame.</p><i class="ilerleme"><b id="mBar"></b></i></div>
+              <ol class="olay" id="mOlay" aria-label="Events, newest first"></ol>
+              <dl class="sistem">
+                <div><dt>CPU</dt><dd>10%</dd></div>
+                <div><dt>GPU</dt><dd>47%</dd></div>
+                <div><dt>Memory</dt><dd>5.0 of 7.4 GB</dd></div>
+                <div><dt>Power</dt><dd>13.7 W</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="adim" role="group" aria-label="Steps of the system">
+          <button type="button" aria-pressed="true">Detect</button>
+          <button type="button" aria-pressed="false">Monitor</button>
+        </div>
+        <figcaption><b>Illustration</b><span>My own video. The boxes are drawn for this page, they are not model output. The monitor replays one real run.</span></figcaption>
+      </figure>
+      <div class="metin">
+        <p class="kucuk"><b>04</b>Second look<span>Paper in preparation</span></p>
+        <h2>A second opinion that does not stop the detector</h2>
+        <p class="govde">A YOLO detector looks at every camera frame. When it is not sure about an object, it asks a vision language model. The detector does not wait. It keeps working while the answer is on its way.</p>
+        <dl class="sayilar">
+          <div><dt class="genis">360 ms</dt><dd>one VLM answer in this run</dd></div>
+          <div><dt class="genis">11 frames</dt><dd>the detector processed in that time</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="ekran cok" id="p-liste" data-ad="Tables" data-grup="Projects" data-adim="3">
+    <div class="yapis">
+      <figure class="gorsel kagit">
+        <div class="ic"><canvas id="cTablo" aria-label="An assembly drawing with two views of a steel lattice part and a long material table on its right side. The table is found with a light blue frame, then lifted out and read row by row. One cell is flagged in red."></canvas></div>
+        <div class="adim" role="group" aria-label="Steps of the program">
+          <button type="button" aria-pressed="true">Drawing</button>
+          <button type="button" aria-pressed="false">Find</button>
+          <button type="button" aria-pressed="false">Read</button>
+        </div>
+        <figcaption><b>Illustration</b><span>A synthetic drawing. Rows P01 to P26 and the red flag are the program's own output. The rows after them are added for this page.</span></figcaption>
+      </figure>
+      <div class="metin">
+        <p class="kucuk"><b>05</b>Tables<span>TableExport</span></p>
+        <h2>No silent errors</h2>
+        <p class="govde">A program that finds the material list on an assembly drawing and reads it into Excel. When it is not sure about a cell, it flags the cell and tells you.</p>
+        <dl class="sayilar">
+          <div><dt class="genis">610 of 618</dt><dd>cells read right, on five real lists</dd></div>
+          <div><dt class="genis">0</dt><dd>wrong cells left without a flag</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="ekran cok" id="p-raster" data-ad="Raster to CAD" data-grup="Projects" data-adim="2">
+    <div class="yapis">
+      <figure class="gorsel kagit">
+        <div class="ic"><canvas id="cRaster" aria-label="A slightly tilted scan of a technical drawing of a plate with two holes and a slot. In the second step the same drawing appears straight on a dark CAD screen, drawn object by object."></canvas></div>
+        <div class="adim" role="group" aria-label="Steps of the program">
+          <button type="button" aria-pressed="true">Scan</button>
+          <button type="button" aria-pressed="false">CAD</button>
+        </div>
+        <figcaption><b>Illustration</b><span>A made-up drawing. The CAD copy is drawn for this page, it is not program output yet.</span></figcaption>
+      </figure>
+      <div class="metin">
+        <p class="kucuk"><b>06</b>Raster to CAD<span>Raster2CAD, in progress</span></p>
+        <h2>From a picture of a drawing to real CAD objects</h2>
+        <p class="govde">The program reads a picture of a technical drawing and rebuilds it as editable CAD: lines, arcs, circles, text and dimensions. It uses only the pixels. Classic image processing finds the geometry. Two small neural networks separate the text from the lines and read it.</p>
+        <dl class="sayilar">
+          <div><dt class="genis">92.1%</dt><dd>line coverage on six assembly drawings, up from 20.8%</dd></div>
+          <div><dt class="genis">475</dt><dd>automated tests, all passing</dd></div>
+        </dl>
+        <p class="not">Still in progress. Not yet tested widely on real scans and phone photos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ekran" id="p-olcu" data-ad="Measuring" data-grup="Projects">
+    <figure class="gorsel kagit">
+      <div class="ic"><canvas id="cCizim" aria-label="A technical drawing of a plate with two holes. Tap two points to measure between them."></canvas></div>
+      <figcaption><b>Illustration</b><span>The drawing is made up. Tap two points: the tap snaps to a line end, a crossing, a line centre or a hole edge.</span></figcaption>
+    </figure>
+    <div class="metin">
+      <p class="kucuk"><b>07</b>Measuring<span>ScaleDraft</span></p>
+      <h2>Measure straight from the PDF</h2>
+      <p class="govde">A desktop program for PDF technical drawings. It finds the centre of every line and snaps your click to it, so the measurement lands on the drawing and not next to it.</p>
+      <p class="olcum" aria-live="polite"><output id="olcSonuc" class="genis">42.0 mm</output><span id="olcTur">Hole edge to hole edge</span></p>
+      <p class="not">Tap two points on the drawing to measure between them.</p>
+    </div>
+  </section>
+
+  <section class="ekran cok" id="p-kule" data-ad="Model to sheet" data-grup="Projects" data-adim="2">
+    <div class="yapis">
+      <figure class="gorsel kule">
+        <div class="ic"><div id="kulePafta"></div></div>
+        <div class="adim" role="group" aria-label="Steps of the program">
+          <button type="button" aria-pressed="true">Model</button>
+          <button type="button" aria-pressed="false">Sheet</button>
+        </div>
+        <figcaption><b>Illustration</b><span>A made-up tower. The program drew the sheet. I added one missing bar by hand and translated the table headings.</span></figcaption>
+      </figure>
+      <div class="metin">
+        <p class="kucuk"><b>08</b>Model to sheet<span>Personal project</span></p>
+        <h2>From a 3D tower model to a drawing sheet</h2>
+        <p class="govde">Engineers design steel lattice towers as 3D models. The first drawing sheet is still a lot of careful hand work. My program reads the model file, finds the views and the sections, and draws the sheet with sizes and a material list. It works inside AutoCAD, and also on its own in Windows.</p>
+        <dl class="sayilar">
+          <div><dt class="genis">16</dt><dd>views on one sheet</dd></div>
+          <div><dt class="genis">1 second</dt><dd>from model file to sheet, on my PC</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="ekran" id="p-araba" data-ad="Embedded" data-grup="Projects">
+    <figure class="gorsel ustalt">
+      <div class="ic">
+        <div class="ekr" style="--oran:700/504">
+          <video id="vRover" muted playsinline preload="none" poster="./src/medya/rover.jpg" aria-label="A small four wheeled rover with an antenna, a camera and a distance sensor drives over a rocky trail."></video>
+          <span class="canli"><i></i>Camera</span>
+        </div>
+        <div class="alt2 kumanda" id="kumanda">
+          <div class="yon" aria-hidden="true"><i data-y="ileri"></i><i data-y="sol"></i><i data-y="dur"></i><i data-y="sag"></i><i data-y="geri"></i></div>
+          <dl class="okuma">
+            <div><dt>GPS</dt><dd id="kGps">39.92080 N, 32.85410 E</dd></div>
+            <div><dt>Distance</dt><dd id="kMesafe">164 cm</dd></div>
+            <div><dt>Command</dt><dd id="kKomut">Forward</dd></div>
+          </dl>
+        </div>
+      </div>
+      <figcaption><b>Illustration</b><span>Generated video, not our real car. The panel is redrawn and its readings are examples.</span></figcaption>
+    </figure>
+    <div class="metin">
+      <p class="kucuk"><b>09</b>Embedded<span>BSc project, 2022</span></p>
+      <h2>A scout car for places people should not enter</h2>
+      <p class="govde">Our graduation project. The idea: a small car goes first into a place that is too dangerous for people and shows what is there. It was driven only by remote control. A C# program on a PC showed its camera, GPS position and distance sensor, and sent the drive commands over an RF link. The board was an STM32F407 with drivers written in C.</p>
+    </div>
+  </section>
+
+  <section class="ekran son" id="p-yayin" data-ad="Publications">
+    <div class="metin">
+      <p class="kucuk">Publications</p>
+      <p class="yd"><i></i>IEEE Access, December 2026, Early Access</p>
+      <h2 lang="en">ROI-Aware Compression for Near Real-Time UAV Aerial Image Transmission</h2>
+      <p class="govde">F. D. Akgüney and A. Bostan</p>
+      <dl class="cv">
+        <div><dt>Study</dt><dd>Eight detectors trained and compared on iSAID<span>YOLOv8 n, m, l and x, Mask R-CNN, RetinaNet, Cascade R-CNN, Deformable DETR</span></dd></div>
+        <div><dt>Method</dt><dd>HEVC gives more bits to the regions the detector marks<span>Encoder: Kvazaar</span></dd></div>
+        <div><dt>Result</dt><dd>36% fewer bits than plain HEVC<span>At the same detection score, F1 0.93</span></dd></div>
+      </dl>
+      <div class="eylem"><a class="dugme" href="https://doi.org/10.1109/ACCESS.2026.3766184" target="_blank" rel="noopener">DOI 10.1109/ACCESS.2026.3766184</a></div>
+    </div>
+  </section>
+
+  <section class="ekran son" id="p-iletisim" data-ad="Contact">
+    <div class="metin">
+      <h2>Contact</h2>
+      <p class="govde"><a href="mailto:dorukakguney@hotmail.com">dorukakguney@hotmail.com</a></p>
+      <div class="eylem">
+        <a class="dugme dolu" href="mailto:dorukakguney@hotmail.com">Email</a>
+        <a class="dugme" href="https://github.com/DorukAkguney" target="_blank" rel="noopener">GitHub</a>
+        <a class="dugme" href="https://www.linkedin.com/in/doruk-akguney" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <dl class="cv">
+        <div><dt>Work</dt><dd>Programs that speed up the daily work at ŞA-RA Group<span>Written in Python and C#. One check went from 1 to 2 days down to 5 minutes.</span></dd></div>
+        <div><dt>Also</dt><dd>Image captioning with BLIP<span>The model looks at a picture and writes one sentence about it.</span></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<dialog id="dizin" aria-labelledby="dizinBas">
+  <div class="dust"><h2 id="dizinBas">Index</h2><button class="duz" id="dizinKapat" type="button">Close</button></div>
+  <ol id="dizinListe"></ol>
+</dialog>
+
+<noscript><p class="yok">Faik Doruk Akgüney, Computer Vision, Electrical and Electronics Engineer. dorukakguney@hotmail.com</p></noscript>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

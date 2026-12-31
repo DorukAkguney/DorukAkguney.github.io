@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.vite/
+*.local
+.env*
+.DS_Store
+Thumbs.db
+
+# calisma notlari ve baskalarinin ekran goruntuleri, herkese acik repoya girmez
+PROMPT.md
+CLAUDE.md
+DESIGN.md
+docs/
+ornekler/
+.claude/
+skill-paketi/
+.jury/
+.shots/
+.photos/
+.arsiv/
+
+# baska programlarin paylasilan ciktilari; site bunlarin kopyasini src/medya icinden kullanir
+paylas/
