@@ -94,14 +94,24 @@ export function kitSahne(cv: HTMLCanvasElement, still: boolean) {
   let touched = false;
   let W = 0;
   let H = 0;
-  // yalnızca yatay sürükleme çevirir, dikey kaydırma sayfaya kalır
+  // yatay sürükleme çevirir. Dikey sürükleme kartı eğer, ama yalnızca farede:
+  // dokunmatik ekranda dikey hareket sayfanın kendi kaydırmasıdır, ele geçirilmez.
+  const PHI0 = 0.86; // duruş: kameranın düşeyle açısı
+  const PHI_AZ = 0.22; // neredeyse tam üstten
+  const PHI_COK = 1.4; // neredeyse yandan, zeminin altına inmez
+  let egim = 0; // elle eğme
+  let vph = 0;
   let px = 0;
+  let py = 0;
   let down = false;
+  const sinir = (x: number) => THREE.MathUtils.clamp(x, PHI_AZ - PHI0, PHI_COK - PHI0);
   cv.addEventListener('pointerdown', (e) => {
     down = true;
     px = e.clientX;
+    py = e.clientY;
     touched = true;
     vth = 0;
+    vph = 0;
   });
   cv.addEventListener('pointermove', (e) => {
     if (!down) return;
@@ -109,6 +119,12 @@ export function kitSahne(cv: HTMLCanvasElement, still: boolean) {
     px = e.clientX;
     sapma -= dx * 0.008;
     vth = -dx * 0.008 * 60;
+    if (e.pointerType === 'mouse') {
+      const dy = e.clientY - py;
+      py = e.clientY;
+      egim = sinir(egim - dy * 0.006);
+      vph = -dy * 0.006 * 60;
+    }
   });
   const up = () => (down = false);
   cv.addEventListener('pointerup', up);
@@ -133,6 +149,8 @@ export function kitSahne(cv: HTMLCanvasElement, still: boolean) {
       if (!down) {
         sapma += vth * dt;
         vth *= Math.exp(-dt * 4);
+        egim = sinir(egim + vph * dt);
+        vph *= Math.exp(-dt * 4);
       }
       // dokunulmadıkça kart duruş açısının çevresinde çok yavaş salınır
       const sal = touched || still ? 0 : Math.sin(now / 4200) * 0.2;
@@ -141,7 +159,7 @@ export function kitSahne(cv: HTMLCanvasElement, still: boolean) {
       const vf = THREE.MathUtils.degToRad(camera.fov);
       const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
       const dist = (0.74 / Math.sin(Math.min(vf * 0.8, hf * 0.9) / 2)) * 0.9;
-      const phi = 0.86;
+      const phi = PHI0 + egim;
       camera.position.set(tgt.x + dist * Math.sin(phi) * Math.sin(theta), tgt.y + dist * Math.cos(phi), tgt.z + dist * Math.sin(phi) * Math.cos(theta));
       camera.lookAt(tgt);
       // ışık kamerayla birlikte döner: parlak yansımalar ve gölge hep aynı yanda kalır

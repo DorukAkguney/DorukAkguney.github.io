@@ -74,8 +74,8 @@ const TR: Record<string, string> = {
   'coarse blocks': 'kaba bloklar',
 
   // 02 kuantizasyon. Büyük harfle yazılan özel adlar öyle kalır: etiketler büyük harfe çevrilirken "ORIN" bozulmasın diye.
-  'A small black computer board on a base plate, with a fan on top, a row of coloured pins and metal sockets along one edge. Drag sideways to turn it.':
-    'Taban plakası üstünde küçük siyah bir bilgisayar kartı. Üstünde fan, bir kenarında renkli pin sırası ve metal soketler var. Döndürmek için yana sürükle.',
+  'A small black computer board on a base plate, with a fan on top, a row of coloured pins and metal sockets along one edge. Drag to turn it.':
+    'Taban plakası üstünde küçük siyah bir bilgisayar kartı. Üstünde fan, bir kenarında renkli pin sırası ve metal soketler var. Döndürmek için sürükle.',
   '3D model built in code, not a photo. The speeds are measured, the strips replay them.': 'Kodla kurulmuş 3B model, fotoğraf değil. Hızlar ölçüldü, şeritler onları canlandırıyor.',
   'Jetson Orin NX 8 GB': 'JETSON ORIN NX 8 GB',
   'From 6.8 to 34.7 frames a second': 'Saniyede 6,8 kareden 34,7 kareye',
