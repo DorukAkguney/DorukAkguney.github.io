@@ -340,7 +340,8 @@ export function mount(root, data, options = {}) {
     return best
   }
   let drag = null
-  const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] }
+  // site eki: bölüm ekrana girerken ölçeklenir (transform). Fare konumu çizim ölçüsüne çevrilir, böylece tıklama alanı kaymaz.
+  const pos = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * W / (r.width || 1), (e.clientY - r.top) * H / (r.height || 1)] }
   const on = (el, ev, fn, o) => { el.addEventListener(ev, fn, o); offs.push(() => el.removeEventListener(ev, fn, o)) }
   const offs = []
   on(canvas, 'pointerdown', e => { if (e.button) return; const [x, y] = pos(e); drag = { x, y, yaw: st.yaw, pitch: st.pitch, moved: false }; canvas.setPointerCapture(e.pointerId) })
@@ -374,8 +375,8 @@ export function mount(root, data, options = {}) {
   on(root, 'keydown', e => { if (e.key === 'Escape' && st.sel >= 0) { select(-1); nextBtn.focus() } })
 
   function resize() {
-    const r = stage.getBoundingClientRect()
-    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); dpr = Math.min(devicePixelRatio || 1, 2.5)
+    // site eki: düzen ölçüsü okunur (clientWidth). getBoundingClientRect, bölüm ölçekliyken küçük değer veriyordu.
+    W = Math.max(1, stage.clientWidth); H = Math.max(1, stage.clientHeight); dpr = Math.min(devicePixelRatio || 1, 2.5)
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); draw()
   }
   const ro = new ResizeObserver(resize); ro.observe(stage)

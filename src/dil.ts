@@ -47,9 +47,6 @@ const TR: Record<string, string> = {
   'Electrical and Electronics Engineering': 'Elektrik Elektronik Mühendisliği',
   'Çankaya University': 'Çankaya Üniversitesi',
   'Design Engineer': 'Tasarım Mühendisi',
-  '2024 to 2026': '2024 ila 2026',
-  '2017 to 2022': '2017 ila 2022',
-  '2022 to 2026': '2022 ila 2026',
   'Email': 'E-posta',
 
   // 01 sıkıştırma
@@ -215,7 +212,7 @@ const TR: Record<string, string> = {
   'BSc project, 2022': 'Bitirme projesi, 2022',
   'A scout car for places people should not enter': 'İnsanların girmemesi gereken yerler için keşif arabası',
   'Our graduation project. The idea: a small car goes first into a place that is too dangerous for people and shows what is there. It was driven only by remote control. A C# program on a PC showed its camera, GPS position and distance sensor, and sent the drive commands over an RF link. The board was an STM32F407 with drivers written in C.':
-    "Bitirme projemiz. Fikir şu: insanlar için fazla tehlikeli bir yere önce küçük bir araba girer ve orada ne olduğunu gösterir. Yalnızca uzaktan kumandayla sürülüyordu. Bilgisayardaki bir C# programı kamerasını, GPS konumunu ve mesafe sensörünü gösteriyor, sürüş komutlarını RF üzerinden kablosuz gönderiyordu. Kart STM32F407'ydi, sürücüler C ile yazıldı.",
+    "Bitirme projemiz. Fikir şu: insanlar için fazla tehlikeli bir yere önce küçük bir araba girer ve orada ne olduğunu gösterir. Araba tamamen uzaktan kumanda edilir. Bilgisayardaki bir C# programı kamerasını, GPS konumunu ve mesafe sensörünü gösterir, sürüş komutlarını RF üzerinden kablosuz gönderir. Kart olarak STM32F407 kullanıldı, sürücüleri C ile yazıldı.",
 
   // yayınlar
   'IEEE Access, December 2026, Early Access': 'IEEE Access, Aralık 2026, erken erişim',

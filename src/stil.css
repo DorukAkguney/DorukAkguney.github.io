@@ -1,8 +1,9 @@
 @font-face{font-family:'Atkinson';font-style:normal;font-weight:200 800;font-display:swap;src:url('/fonts/atkinson-200_800.woff2') format('woff2');unicode-range:U+0-FF,U+2000-206F}
-@font-face{font-family:'Atkinson';font-style:normal;font-weight:200 800;font-display:swap;src:url('/fonts/atkinson-200_800-tr.woff2') format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F}
+@font-face{font-family:'Atkinson';font-style:normal;font-weight:200 800;font-display:swap;src:url('/fonts/atkinson-200_800-tr.woff2') format('woff2');unicode-range:U+C2,U+CE,U+DB,U+E2,U+EE,U+FB,U+11E-11F,U+130-131,U+15E-15F}
 @font-face{font-family:'Anybody';font-style:normal;font-stretch:50% 150%;font-weight:800;font-display:swap;src:url('/fonts/anybody-800.woff2') format('woff2');unicode-range:U+0-FF,U+2000-206F}
-@font-face{font-family:'Anybody';font-style:normal;font-stretch:50% 150%;font-weight:800;font-display:swap;src:url('/fonts/anybody-800-tr.woff2') format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F}
+@font-face{font-family:'Anybody';font-style:normal;font-stretch:50% 150%;font-weight:800;font-display:swap;src:url('/fonts/anybody-800-tr.woff2') format('woff2');unicode-range:U+C2,U+CE,U+DB,U+E2,U+EE,U+FB,U+11E-11F,U+130-131,U+15E-15F}
 @font-face{font-family:'Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url('/fonts/mono.woff2') format('woff2')}
+@font-face{font-family:'Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url('/fonts/mono-tr.woff2') format('woff2');unicode-range:U+C2,U+CE,U+DB,U+E2,U+EE,U+FB,U+11E-11F,U+130-131,U+15E-15F}
 
 /* Koyu görünüm asıl olan. Açık görünümde yalnızca zemin ve yazı değişir, görsellerin sahnesi koyu kalır. */
 :root{--zemin:#0a0b0d;--yazi:#f1f0ec;--govde:#c4c4c1;--ince:#90929a;--cizgi:rgba(255,255,255,.14);--vurgu:#ff5a36;--sahne:#0b0c0f;--sahne2:#1e2129;--en:112%;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
@@ -212,6 +213,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 /* Türkçe: etiketler biraz daha uzun, CV satırlarının ilk sütunu genişler. Sayfa Türkçe açılırken çeviri yazılana kadar metin gizli kalır. */
 html[lang=tr] .cv div{grid-template-columns:4.5rem minmax(0,1fr) auto}
 html[lang=tr]:not([data-dh]) :is(.metin>:not(h1),.sag,.adim,.alt2,.canli,figcaption){visibility:hidden}
+
+/* Başlık yazı tipi (Anybody) Türkçede i harfini kendi yerel biçimiyle değiştiriyor ve o biçim ince çıkıyor. Bu değiştirme kapatılır. */
+h1,.sayilar dt,.sayim b,.olc dd,.olcum output{font-feature-settings:"locl" 0}
 
 /* genişlik ayarı en sonda: font kısaltmasıyla aynı kuralda olursa derleyici ikisini bozuk birleştiriyor */
 .genis{font-stretch:var(--en)}
